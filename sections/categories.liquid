@@ -37,7 +37,7 @@
           {{ block.shopify_attributes }}
         >
           <span class="pl-ph">
-            {%- if cat_product != blank -%}
+            {%- if cat_product != blank and cat_product.featured_image != blank -%}
               {{ cat_product.featured_image | image_url: width: 300 | image_tag: widths: '150,225,300', alt: cat_product.featured_image.alt | default: block.settings.heading, loading: 'lazy' }}
             {%- endif -%}
           </span>

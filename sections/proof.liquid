@@ -56,7 +56,7 @@
                   assign frame_class = ''
                 endif
               -%}
-              {%- if showcase_product != blank -%}
+              {%- if showcase_product != blank and showcase_product.featured_image != blank -%}
                 {{
                   showcase_product.featured_image
                   | image_url: width: 400
