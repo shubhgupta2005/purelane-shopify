@@ -32,6 +32,10 @@
 
 <section class="pl-reviews purelane pl-wrap section-{{ section.id }}-padding" id="Reviews-{{ section.id }}" data-pl-scene="1">
 
+  {%- if section.settings.kicker != blank -%}
+    <h2 class="visually-hidden">{{ section.settings.kicker }}</h2>
+  {%- endif -%}
+
   {%- if section.settings.kicker != blank or avg_rating != blank or section.settings.loved_by_count != blank -%}
     <div class="pl-revhead">
       {%- if section.settings.kicker != blank -%}<span class="pl-kicker">{{ section.settings.kicker }}</span>{%- endif -%}
@@ -70,7 +74,7 @@
                 {%- for i in (1..5) -%}{% if i <= block.settings.rating %}&#9733;{% else %}&#9734;{% endif %}{%- endfor -%}
               </div>
             {%- endif -%}
-            {%- if block.settings.headline != blank -%}<h5>{{ block.settings.headline }}</h5>{%- endif -%}
+            {%- if block.settings.headline != blank -%}<h3>{{ block.settings.headline }}</h3>{%- endif -%}
             {%- if block.settings.body != blank -%}<p>{{ block.settings.body }}</p>{%- endif -%}
             {%- if block.settings.reviewer_name != blank -%}
               <div class="pl-who">
@@ -91,7 +95,7 @@
                   {%- for i in (1..5) -%}{% if i <= block.settings.rating %}&#9733;{% else %}&#9734;{% endif %}{%- endfor -%}
                 </div>
               {%- endif -%}
-              {%- if block.settings.headline != blank -%}<h5>{{ block.settings.headline }}</h5>{%- endif -%}
+              {%- if block.settings.headline != blank -%}<h3>{{ block.settings.headline }}</h3>{%- endif -%}
               {%- if block.settings.body != blank -%}<p>{{ block.settings.body }}</p>{%- endif -%}
               {%- if block.settings.reviewer_name != blank -%}
                 <div class="pl-who">

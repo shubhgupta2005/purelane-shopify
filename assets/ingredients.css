@@ -9,5 +9,5 @@
 }
 .pl-ing-i .pl-ing-art{height:88px;display:grid;place-items:center;margin-bottom:12px}
 .pl-ing-i .pl-ing-art svg{height:84px;width:auto}
-.pl-ing-i h4{font-family:'Outfit',sans-serif;font-size:12.5px;font-weight:700;letter-spacing:.11em;text-transform:uppercase;color:var(--pl-surface);margin-bottom:6px}
+.pl-ing-i h3{font-family:'Outfit',sans-serif;font-size:12.5px;font-weight:700;letter-spacing:.11em;text-transform:uppercase;color:var(--pl-surface);margin-bottom:6px}
 .pl-ing-i p{font-size:12.2px;color:var(--pl-paper-2);line-height:1.5}

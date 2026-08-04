@@ -6,5 +6,5 @@
   background:radial-gradient(circle at 36% 28%,rgba(201,118,29,.20),rgba(75,58,143,.12));
   border:1px solid rgba(75,58,143,.16);color:var(--pl-accent-leaf)}
 .pl-wb-i .pl-ci svg{width:25px;height:25px}
-.pl-wb-i h4{font-family:'Outfit',sans-serif;font-size:13.5px;font-weight:700;text-transform:uppercase;letter-spacing:.03em;color:var(--pl-surface);margin-bottom:7px}
+.pl-wb-i h3{font-family:'Outfit',sans-serif;font-size:13.5px;font-weight:700;text-transform:uppercase;letter-spacing:.03em;color:var(--pl-surface);margin-bottom:7px}
 .pl-wb-i p{font-size:12.2px;color:var(--pl-paper-2);line-height:1.5}

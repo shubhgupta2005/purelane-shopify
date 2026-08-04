@@ -35,7 +35,7 @@
         {%- for block in ingredient_blocks -%}
           <div class="pl-ing-i" {{ block.shopify_attributes }}>
             <div class="pl-ing-art">{% render 'icon-ingredient', icon: block.settings.icon %}</div>
-            <h4>{{ block.settings.name }}</h4>
+            <h3>{{ block.settings.name }}</h3>
             <p>{{ block.settings.description }}</p>
           </div>
         {%- endfor -%}

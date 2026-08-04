@@ -28,7 +28,7 @@
       <div class="pl-stripwrap">
         <div class="pl-rangerow">
           {%- for product in section.settings.collection.products limit: section.settings.product_limit -%}
-            <a href="{{ product.url }}" aria-label="{{ product.title }}">
+            <a href="{{ product.url }}">
               {{ product.featured_image | image_url: width: 380 | image_tag: widths: '190,285,380', alt: product.featured_image.alt | default: product.title, loading: 'lazy' }}
             </a>
           {%- endfor -%}

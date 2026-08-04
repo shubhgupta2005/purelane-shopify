@@ -6,6 +6,7 @@
 
 .pl-stripwrap{margin:10px 0 0}
 .pl-rangerow{display:flex;align-items:flex-end;justify-content:space-between;gap:6px;min-height:150px}
+.pl-rangerow a{display:inline-flex;align-items:flex-end;justify-content:center;min-width:24px;min-height:44px}
 .pl-rangerow img{height:132px;width:auto;flex:0 0 auto;filter:drop-shadow(0 12px 18px rgba(0,74,66,.14))}
 .pl-rangerow a:nth-child(even) img{height:118px}
 

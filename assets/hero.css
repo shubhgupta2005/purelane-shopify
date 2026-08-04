@@ -103,10 +103,11 @@
 }
 
 .pl-hcontrols{display:flex;align-items:center;justify-content:center;gap:10px;margin-top:8px}
-.pl-hdots{display:flex;gap:7px;justify-content:center;align-items:center}
-.pl-hdots button{width:6px;height:6px;padding:0;border-radius:50%;background:rgba(75,58,143,.38);transition:.4s var(--pl-ease)}
-.pl-hdots button.is-active{background:var(--pl-accent);width:20px;border-radius:999px}
-.pl-hdots button:hover{background:rgba(75,58,143,.4)}
+.pl-hdots{display:flex;justify-content:center;align-items:center}
+.pl-hdots button{position:relative;width:24px;height:24px;padding:0;background:none;display:grid;place-items:center}
+.pl-hdots button::after{content:"";width:6px;height:6px;border-radius:50%;background:rgba(75,58,143,.38);transition:.4s var(--pl-ease)}
+.pl-hdots button.is-active::after{background:var(--pl-accent);width:20px;border-radius:999px}
+.pl-hdots button:hover::after{background:rgba(75,58,143,.4)}
 
 .pl-hplay{width:22px;height:22px;display:grid;place-items:center;border-radius:50%;color:var(--pl-paper-3);transition:.3s var(--pl-ease)}
 .pl-hplay:hover{color:var(--pl-accent-leaf);background:rgba(75,58,143,.10)}
