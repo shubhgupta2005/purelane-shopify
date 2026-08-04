@@ -1,0 +1,204 @@
+{{ 'purelane-base.css' | asset_url | stylesheet_tag }}
+{{ 'shop.css' | asset_url | stylesheet_tag }}
+
+{%- style -%}
+  .section-{{ section.id }}-padding {
+    padding-top: {{ section.settings.padding_top | times: 0.75 | round: 0 }}px;
+    padding-bottom: {{ section.settings.padding_bottom | times: 0.75 | round: 0 }}px;
+  }
+  @media screen and (min-width: 750px) {
+    .section-{{ section.id }}-padding {
+      padding-top: {{ section.settings.padding_top }}px;
+      padding-bottom: {{ section.settings.padding_bottom }}px;
+    }
+  }
+  #Shop-{{ section.id }} {
+    --pl-shop-cols: {{ section.settings.columns_desktop }};
+  }
+{%- endstyle -%}
+
+{%- liquid
+  assign card_blocks = section.blocks | where: 'type', 'product_card'
+-%}
+
+<section class="pl-shop purelane pl-wrap section-{{ section.id }}-padding" id="Shop-{{ section.id }}" data-pl-scene="3">
+
+  {%- if section.settings.kicker != blank or section.settings.heading != blank -%}
+    <div class="pl-panel-head">
+      {%- if section.settings.kicker != blank -%}<span class="pl-kicker">{{ section.settings.kicker }}</span>{%- endif -%}
+      {%- if section.settings.heading != blank -%}<h2 class="pl-d2" style="margin-top:12px">{{ section.settings.heading }}</h2>{%- endif -%}
+      <div class="pl-rule" aria-hidden="true">
+        <i></i>
+        {% render 'icon-badge', icon: 'leaf' %}
+        <i></i>
+      </div>
+    </div>
+  {%- endif -%}
+
+  {%- if card_blocks.size > 0 -%}
+    <div class="pl-shop-shelf">
+      {%- for block in card_blocks -%}
+        {%- liquid
+          assign card_product = block.settings.product
+        -%}
+        <article class="pl-card pl-glass" {{ block.shopify_attributes }}>
+          {%- if card_product != blank -%}
+            {%- liquid
+              assign variant = card_product.selected_or_first_available_variant
+              assign on_sale = false
+              if variant.compare_at_price > variant.price
+                assign on_sale = true
+                assign pct_off = variant.compare_at_price | minus: variant.price | times: 100 | divided_by: variant.compare_at_price
+              endif
+              assign rating = card_product.metafields.reviews.rating.value
+              assign rating_count = card_product.metafields.reviews.rating_count.value
+              if block.settings.rating_override != blank
+                assign rating = block.settings.rating_override
+              endif
+              if block.settings.review_count_override > 0
+                assign rating_count = block.settings.review_count_override
+              endif
+              assign form_id = 'ProductCardForm-' | append: section.id | append: '-' | append: forloop.index
+            -%}
+            <div class="pl-shot">
+              {%- if block.settings.pill_label != blank -%}<span class="pl-pill">{{ block.settings.pill_label }}</span>{%- endif -%}
+              {%- if card_product.featured_image != blank -%}
+                {{
+                  card_product.featured_image
+                  | image_url: width: 600
+                  | image_tag: widths: '150,225,300,450,600', alt: card_product.featured_image.alt | default: card_product.title, loading: 'lazy'
+                }}
+              {%- else -%}
+                {{ 'product-1' | placeholder_svg_tag: 'pl-placeholder-svg' }}
+              {%- endif -%}
+            </div>
+            <h3><a href="{{ card_product.url }}">{{ card_product.title }}</a></h3>
+            {%- if rating != blank -%}
+              <div class="pl-rate">
+                <b>&#9733; {{ rating }}</b>
+                {%- if rating_count != blank %} &middot; {{ rating_count }} reviews{% endif -%}
+              </div>
+            {%- endif -%}
+            <div class="pl-pr">
+              <strong>{{ variant.price | money }}</strong>
+              {%- if on_sale -%}
+                <s>{{ variant.compare_at_price | money }}</s>
+                <em>{{ pct_off }}% off</em>
+              {%- endif -%}
+            </div>
+            {%- render 'buy-buttons', product: card_product, product_form_id: form_id, section_id: section.id, show_pickup_availability: false -%}
+          {%- elsif request.design_mode -%}
+            <div class="pl-hero-prod-empty">Pick a product for this card.</div>
+          {%- endif -%}
+        </article>
+      {%- endfor -%}
+    </div>
+  {%- elsif request.design_mode -%}
+    <p class="pl-body-s">Add "Product card" blocks and pick a product for each to build the grid.</p>
+  {%- endif -%}
+
+</section>
+
+{% schema %}
+{
+  "name": "Shop grid",
+  "tag": "section",
+  "class": "section",
+  "disabled_on": {
+    "groups": ["header", "footer"]
+  },
+  "settings": [
+    {
+      "type": "text",
+      "id": "kicker",
+      "label": "Kicker",
+      "default": "Bestsellers"
+    },
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "default": "Loved by 30,000 homes"
+    },
+    {
+      "type": "range",
+      "id": "columns_desktop",
+      "min": 2,
+      "max": 5,
+      "step": 1,
+      "label": "Columns on larger screens",
+      "default": 4
+    },
+    {
+      "type": "header",
+      "content": "Section padding"
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "min": 0,
+      "max": 100,
+      "step": 4,
+      "unit": "px",
+      "label": "t:sections.all.padding.padding_top",
+      "default": 36
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "min": 0,
+      "max": 100,
+      "step": 4,
+      "unit": "px",
+      "label": "t:sections.all.padding.padding_bottom",
+      "default": 36
+    }
+  ],
+  "blocks": [
+    {
+      "type": "product_card",
+      "name": "Product card",
+      "settings": [
+        {
+          "type": "product",
+          "id": "product",
+          "label": "Product"
+        },
+        {
+          "type": "text",
+          "id": "pill_label",
+          "label": "Pill label",
+          "info": "Optional, e.g. \"Best seller\" or \"New\". Leave blank to hide.",
+          "default": "Best seller"
+        },
+        {
+          "type": "header",
+          "content": "Rating override"
+        },
+        {
+          "type": "text",
+          "id": "rating_override",
+          "label": "Rating",
+          "info": "By default this reads the product's reviews.rating metafield, if your review app sets one. Fill in to override, e.g. \"4.8\"."
+        },
+        {
+          "type": "number",
+          "id": "review_count_override",
+          "label": "Review count"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Shop grid",
+      "blocks": [
+        { "type": "product_card" },
+        { "type": "product_card", "settings": { "pill_label": "" } },
+        { "type": "product_card", "settings": { "pill_label": "Top rated" } },
+        { "type": "product_card", "settings": { "pill_label": "New" } }
+      ]
+    }
+  ]
+}
+{% endschema %}

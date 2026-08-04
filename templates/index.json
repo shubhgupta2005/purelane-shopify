@@ -9,76 +9,342 @@
  */
 {
   "sections": {
-    "image_banner": {
-      "type": "image-banner",
+    "hero": {
+      "type": "hero",
       "blocks": {
-        "heading": {
-          "type": "heading",
+        "badge-1": {
+          "type": "badge",
+          "settings": { "icon": "leaf", "label": "Plant powered" }
+        },
+        "badge-2": {
+          "type": "badge",
+          "settings": { "icon": "shield", "label": "Safe for kids & pets" }
+        },
+        "badge-3": {
+          "type": "badge",
+          "settings": { "icon": "drop", "label": "Zero harsh chemicals" }
+        },
+        "slide-1": {
+          "type": "carousel_slide",
           "settings": {
-            "heading": "Browse our latest products",
-            "heading_size": "h0"
+            "tier_label": "Single bottle",
+            "product_1": "foaming-kitchen-cleaner"
           }
         },
-        "button": {
-          "type": "buttons",
+        "slide-2": {
+          "type": "carousel_slide",
           "settings": {
-            "button_label_1": "Shop all",
-            "button_link_1": "shopify://collections/all",
-            "button_style_secondary_1": true,
-            "button_label_2": "",
-            "button_link_2": "",
-            "button_style_secondary_2": false
+            "tier_label": "Any 2 products",
+            "product_1": "tap-cleaner-limescale-remover",
+            "product_2": "foaming-kitchen-cleaner"
+          }
+        },
+        "slide-3": {
+          "type": "carousel_slide",
+          "settings": {
+            "tier_label": "Any 3 products",
+            "product_1": "tap-cleaner-limescale-remover",
+            "product_2": "copper-bronze-brass-cleaner",
+            "product_3": "foaming-kitchen-cleaner"
           }
         }
       },
-      "block_order": [
-        "heading",
-        "button"
-      ],
+      "block_order": ["badge-1", "badge-2", "badge-3", "slide-1", "slide-2", "slide-3"],
       "settings": {
-        "image_overlay_opacity": 40,
-        "image_height": "large",
-        "desktop_content_position": "bottom-center",
-        "show_text_box": false,
-        "image_behavior": "none",
-        "desktop_content_alignment": "center",
-        "color_scheme": "scheme-3",
-        "mobile_content_alignment": "center",
-        "stack_images_on_mobile": false,
-        "show_text_below": false
+        "button_1_link": "#Shop-shop",
+        "button_2_link": "#Bundles-bundles",
+        "padding_bottom": 72
       }
     },
-    "featured_collection": {
-      "type": "featured-collection",
+    "reviews": {
+      "type": "reviews",
+      "blocks": {
+        "review-1": {
+          "type": "review",
+          "settings": { "product": "non-toxic-laundry-detergent" }
+        },
+        "review-2": {
+          "type": "review",
+          "settings": {
+            "headline": "Best dishwash ever",
+            "reviewer_name": "Priya",
+            "body": "Our old dishwash left my help with dry, cracked skin. That stopped completely after we switched.",
+            "product": "organic-dishwash-liquid-gel"
+          }
+        },
+        "review-3": {
+          "type": "review",
+          "settings": {
+            "headline": "Great product, great packaging",
+            "reviewer_name": "Sunita",
+            "body": "Very soft on hands with a lovely fragrance, and it feels good to be using far less plastic.",
+            "product": "gentle-hydrating-liquid-handwash"
+          }
+        },
+        "review-4": {
+          "type": "review",
+          "settings": {
+            "headline": "Dog friendly",
+            "reviewer_name": "Rohit S.",
+            "body": "We switched because chemical floor cleaners were setting off my dog's allergies. No reactions since.",
+            "product": "natural-herbal-floor-cleaner"
+          }
+        }
+      },
+      "block_order": ["review-1", "review-2", "review-3", "review-4"],
+      "settings": { "padding_top": 64, "padding_bottom": 64 }
+    },
+    "ingredients": {
+      "type": "ingredients",
+      "blocks": {
+        "ing-1": { "type": "ingredient", "settings": { "icon": "coconut", "name": "Coconut", "description": "Plant-derived cleansers that lift grease" } },
+        "ing-2": { "type": "ingredient", "settings": { "icon": "orange", "name": "Orange peel", "description": "Natural degreaser and fresh citrus lift" } },
+        "ing-3": { "type": "ingredient", "settings": { "icon": "soapnut", "name": "Soap nut", "description": "A traditional plant foaming agent" } },
+        "ing-4": { "type": "ingredient", "settings": { "icon": "neem", "name": "Neem", "description": "Time-tested antibacterial from the tree" } },
+        "ing-5": { "type": "ingredient", "settings": { "icon": "lemongrass", "name": "Lemongrass", "description": "Clean fragrance with nothing synthetic" } }
+      },
+      "block_order": ["ing-1", "ing-2", "ing-3", "ing-4", "ing-5"],
+      "settings": { "heading": "Sourced from nature", "padding_top": 64, "padding_bottom": 64 }
+    },
+    "pillars": {
+      "type": "pillars",
+      "blocks": {
+        "pillar-1": {
+          "type": "pillar",
+          "settings": {
+            "icon": "bubbles",
+            "heading": "Less scrubbing",
+            "text": "A foaming formulation. The foam clings to grease and lifts it, so you wipe instead of scrub.",
+            "button_label": "Learn more",
+            "button_link": "#Shop-shop"
+          }
+        },
+        "pillar-2": {
+          "type": "pillar",
+          "settings": {
+            "icon": "shield",
+            "heading": "Clean ingredients",
+            "text": "No sulphates, no chlorine, no synthetic fragrance. Nothing on the label you would not want near your food.",
+            "button_label": "Learn more",
+            "button_link": "#Ingredients-ingredients"
+          }
+        },
+        "pillar-3": {
+          "type": "pillar",
+          "settings": {
+            "icon": "heart",
+            "heading": "Safe around everyone",
+            "text": "Gentle on hands, safe around kids and pets, and it leaves no toxic residue on the surfaces you touch every day.",
+            "button_label": "Learn more",
+            "button_link": "#Proof-proof"
+          }
+        }
+      },
+      "block_order": ["pillar-1", "pillar-2", "pillar-3"],
+      "settings": { "padding_top": 64, "padding_bottom": 64 }
+    },
+    "proof": {
+      "type": "proof",
+      "blocks": {
+        "showcase-1": { "type": "showcase_product", "settings": { "product": "foaming-kitchen-cleaner", "note": "Foam lifts grease, no scrubbing" } },
+        "showcase-2": { "type": "showcase_product", "settings": { "product": "tap-cleaner-limescale-remover", "note": "Melts hard water stains" } },
+        "showcase-3": { "type": "showcase_product", "settings": { "product": "non-toxic-laundry-detergent", "note": "Tough on odour, soft on fabric" } },
+        "showcase-4": { "type": "showcase_product", "settings": { "product": "non-toxic-toilet-cleaner", "note": "Kills 99.9% of germs" } },
+        "showcase-5": { "type": "showcase_product", "settings": { "product": "natural-herbal-floor-cleaner", "note": "Neem powered, pet safe" } },
+        "showcase-6": { "type": "showcase_product", "settings": { "product": "organic-dishwash-liquid-gel", "note": "Cuts grease, kind to hands" } },
+        "stat-1": { "type": "stat", "settings": { "value": "99.9%", "label": "Germ kill", "description": "Tested against germs and bacteria" } },
+        "stat-2": { "type": "stat", "settings": { "value": "0%", "label": "Sulphates", "description": "No SLS, chlorine or parabens" } },
+        "stat-3": { "type": "stat", "settings": { "value": "100%", "label": "Plant based", "description": "Cleansers derived from plants" } },
+        "stat-4": { "type": "stat", "settings": { "value": "4.8", "label": "Rated", "description": "Across 8,000+ verified reviews" } }
+      },
+      "block_order": ["showcase-1", "showcase-2", "showcase-3", "showcase-4", "showcase-5", "showcase-6", "stat-1", "stat-2", "stat-3", "stat-4"],
       "settings": {
-        "title": "Featured products",
-        "heading_size": "h2",
-        "description": "",
-        "show_description": false,
-        "description_style": "body",
+        "button_link": "#Ingredients-ingredients",
+        "padding_top": 64,
+        "padding_bottom": 64
+      }
+    },
+    "combos": {
+      "type": "combos",
+      "blocks": {
+        "combo-1": {
+          "type": "combo",
+          "settings": {
+            "flag_label": "Most popular",
+            "heading": "Kitchen essentials",
+            "product_1": "foaming-kitchen-cleaner",
+            "caption_1": "Cuts grease instantly",
+            "product_2": "organic-dishwash-liquid-gel",
+            "caption_2": "Squeaky clean dishes",
+            "product_3": "tap-cleaner-limescale-remover",
+            "caption_3": "Melts hard water stains"
+          }
+        },
+        "combo-2": {
+          "type": "combo",
+          "settings": {
+            "heading": "Laundry care bundle",
+            "product_1": "non-toxic-laundry-detergent",
+            "caption_1": "Removes tough stains & odour",
+            "product_2": "washing-machine-cleaner-descaler",
+            "caption_2": "Deep-cleans your machine"
+          }
+        },
+        "combo-3": {
+          "type": "combo",
+          "settings": {
+            "featured": true,
+            "flag_label": "Best value",
+            "heading": "Complete home bundle",
+            "product_1": "foaming-kitchen-cleaner",
+            "caption_1": "Cuts grease instantly",
+            "product_2": "natural-herbal-floor-cleaner",
+            "caption_2": "Kills 99.9% germs",
+            "product_3": "gentle-hydrating-liquid-handwash",
+            "caption_3": "Gentle hydration for hands"
+          }
+        },
+        "combo-4": {
+          "type": "combo",
+          "settings": {
+            "heading": "Bathroom deep clean",
+            "product_1": "non-toxic-toilet-cleaner",
+            "caption_1": "Kills 99.9% germs",
+            "product_2": "tap-cleaner-limescale-remover",
+            "caption_2": "Melts hard water stains"
+          }
+        }
+      },
+      "block_order": ["combo-1", "combo-2", "combo-3", "combo-4"],
+      "settings": { "padding_top": 64, "padding_bottom": 64 }
+    },
+    "bundles": {
+      "type": "bundles",
+      "blocks": {
+        "tier-1": {
+          "type": "tier",
+          "settings": {
+            "tag": "Starter",
+            "quantity": 2,
+            "product": "starter-bundle-any-2-products"
+          }
+        },
+        "tier-2": {
+          "type": "tier",
+          "settings": {
+            "tag": "Most popular",
+            "featured": true,
+            "quantity": 3,
+            "feature_2": "Covers kitchen and laundry",
+            "product": "most-popular-bundle-any-3-products"
+          }
+        },
+        "tier-3": {
+          "type": "tier",
+          "settings": {
+            "tag": "Whole home",
+            "quantity": 5,
+            "feature_2": "Every room in one order",
+            "product": "the-purelane-complete-kitchen-bathroom-laundry-deep-clean-starter-ritual-set-for-every-room-in-your-home"
+          }
+        }
+      },
+      "block_order": ["tier-1", "tier-2", "tier-3"],
+      "settings": { "padding_top": 64, "padding_bottom": 64 }
+    },
+    "shop": {
+      "type": "shop",
+      "blocks": {
+        "card-1": {
+          "type": "product_card",
+          "settings": { "pill_label": "Best seller", "product": "tap-cleaner-limescale-remover" }
+        },
+        "card-2": {
+          "type": "product_card",
+          "settings": { "pill_label": "", "product": "foaming-kitchen-cleaner" }
+        },
+        "card-3": {
+          "type": "product_card",
+          "settings": { "pill_label": "Top rated", "product": "copper-bronze-brass-cleaner" }
+        },
+        "card-4": {
+          "type": "product_card",
+          "settings": { "pill_label": "New", "product": "washing-machine-cleaner-descaler" }
+        }
+      },
+      "block_order": ["card-1", "card-2", "card-3", "card-4"],
+      "settings": { "padding_top": 64, "padding_bottom": 64 }
+    },
+    "range": {
+      "type": "range",
+      "settings": {
+        "kicker": "The full range",
+        "heading": "Every room, one shelf",
+        "body_text": "Floors, taps, kitchen, laundry, bathroom and hands. Plant-based formulas that replace every harsh bottle under your sink.",
         "collection": "all",
-        "products_to_show": 8,
-        "columns_desktop": 4,
-        "color_scheme": "scheme-1",
-        "full_width": false,
-        "show_view_all": true,
-        "view_all_style": "solid",
-        "enable_desktop_slider": false,
-        "swipe_on_mobile": false,
-        "image_ratio": "adapt",
-        "image_shape": "default",
-        "show_secondary_image": true,
-        "show_vendor": false,
-        "show_rating": false,
-        "quick_add": "none",
-        "columns_mobile": "2",
-        "padding_top": 44,
-        "padding_bottom": 36
+        "product_limit": 14,
+        "padding_top": 64,
+        "padding_bottom": 64
+      }
+    },
+    "why-bundles": {
+      "type": "why-bundles",
+      "blocks": {
+        "reason-1": { "type": "reason", "settings": { "icon": "value", "heading": "Save up to 45%", "text": "Versus buying the same products separately" } },
+        "reason-2": { "type": "reason", "settings": { "icon": "checkbox", "heading": "One flat price", "text": "No calculators, no comparing carts" } },
+        "reason-3": { "type": "reason", "settings": { "icon": "star", "heading": "Curated by experts", "text": "Products picked to work well together" } },
+        "reason-4": { "type": "reason", "settings": { "icon": "truck", "heading": "Free shipping always", "text": "Included on every bundle, all India" } }
+      },
+      "block_order": ["reason-1", "reason-2", "reason-3", "reason-4"],
+      "settings": { "padding_top": 64, "padding_bottom": 64 }
+    },
+    "categories": {
+      "type": "categories",
+      "blocks": {
+        "cat-1": { "type": "category", "settings": { "product": "foaming-kitchen-cleaner", "heading": "Kitchen bundle", "text": "Grease, dishes & more", "link": "#Combos-combos" } },
+        "cat-2": { "type": "category", "settings": { "product": "non-toxic-toilet-cleaner", "heading": "Bathroom bundle", "text": "Deep clean & disinfect", "link": "#Combos-combos" } },
+        "cat-3": { "type": "category", "settings": { "product": "non-toxic-laundry-detergent", "heading": "Laundry bundle", "text": "Softer, fresher wash", "link": "#Combos-combos" } },
+        "cat-4": { "type": "category", "settings": { "product": "tap-cleaner-limescale-remover", "heading": "Hard water bundle", "text": "Melt away limescale", "link": "#Combos-combos" } }
+      },
+      "block_order": ["cat-1", "cat-2", "cat-3", "cat-4"],
+      "settings": { "padding_top": 64, "padding_bottom": 64 }
+    },
+    "trust-bar": {
+      "type": "trust-bar",
+      "blocks": {
+        "trust-1": { "type": "trust_item", "settings": { "icon": "leaf", "label": "Plant derived\nformulas" } },
+        "trust-2": { "type": "trust_item", "settings": { "icon": "box", "label": "Recyclable\npackaging" } },
+        "trust-3": { "type": "trust_item", "settings": { "icon": "heart", "label": "Safe for\nkids & pets" } },
+        "trust-4": { "type": "trust_item", "settings": { "icon": "globe", "label": "Made in\nIndia" } }
+      },
+      "block_order": ["trust-1", "trust-2", "trust-3", "trust-4"],
+      "settings": { "padding_top": 64, "padding_bottom": 64 }
+    },
+    "signup": {
+      "type": "signup",
+      "settings": {
+        "kicker": "Join the Purelane Club",
+        "heading": "Get ₹100 off your first bundle",
+        "subheading": "Plus first access to new launches and restocks.",
+        "button_label": "Get my ₹100 off",
+        "padding_top": 64,
+        "padding_bottom": 80
       }
     }
   },
   "order": [
-    "image_banner",
-    "featured_collection"
+    "hero",
+    "reviews",
+    "ingredients",
+    "pillars",
+    "proof",
+    "combos",
+    "bundles",
+    "shop",
+    "range",
+    "why-bundles",
+    "categories",
+    "trust-bar",
+    "signup"
   ]
 }

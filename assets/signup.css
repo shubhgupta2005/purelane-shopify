@@ -1,0 +1,14 @@
+/* Signup section: real Shopify customer/newsletter form. */
+.pl-signup-panel{padding:clamp(28px,4vw,46px);text-align:center}
+.pl-signup-panel .pl-d2{margin-bottom:12px}
+.pl-signup-panel .pl-lede{margin:0 auto}
+.pl-signup-form{display:flex;gap:9px;max-width:430px;margin:22px auto 0;flex-wrap:wrap}
+.pl-signup-form .pl-field{flex:1;min-width:180px;position:relative}
+.pl-signup-form input{width:100%;height:46px;padding:0 18px;border-radius:999px;font-size:14px;font-family:inherit;color:var(--pl-surface);
+  background:rgba(255,255,255,.72);border:1px solid rgba(75,58,143,.20)}
+.pl-signup-form input::placeholder{color:var(--pl-paper-3)}
+.pl-signup-form input:focus{outline:none;border-color:var(--pl-accent);background:#fff}
+.pl-signup-message{display:flex;align-items:center;justify-content:center;gap:6px;width:100%;margin-top:10px;font-size:12.5px}
+.pl-signup-message svg{width:14px;height:14px;flex:0 0 auto}
+.pl-signup-message--error{color:#b3261e}
+.pl-signup-message--success{color:var(--pl-accent-leaf);font-family:'Outfit',sans-serif;font-weight:700}

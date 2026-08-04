@@ -322,6 +322,19 @@
   </head>
 
   <body class="gradient{% if settings.animations_hover_elements != 'none' %} animate--hover-{{ settings.animations_hover_elements }}{% endif %}">
+    {%- comment -%}
+      Purelane's fixed backdrop - kept as a direct child of <body> deliberately.
+      position:fixed silently stops covering the full viewport if ANY ancestor
+      ever gains a transform, filter, backdrop-filter, perspective, contain, or
+      will-change property (it becomes positioned relative to that ancestor's
+      box instead) - nested inside a section this was one careless future edit
+      away from breaking.
+    {%- endcomment -%}
+    {{ 'scenes.css' | asset_url | stylesheet_tag }}
+    <div class="pl-scenes" aria-hidden="true">
+      <div class="pl-scenes-vig"></div>
+    </div>
+
     <a class="skip-to-content-link button visually-hidden" href="#MainContent">
       {{ 'accessibility.skip_to_text' | t }}
     </a>

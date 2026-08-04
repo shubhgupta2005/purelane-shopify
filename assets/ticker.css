@@ -1,0 +1,41 @@
+/* Site-wide marquee strip, sits above the floating header. Purely decorative
+   (aria-hidden in the markup), so it's exempt from WCAG 2.2.2's pause
+   requirement, but still respects prefers-reduced-motion. */
+.pl-ticker {
+  position: relative;
+  z-index: 40;
+  overflow: hidden;
+  white-space: nowrap;
+  font-size: 11.5px;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  background: rgba(255, 255, 255, 0.74);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border-bottom: 1px solid rgba(75, 58, 143, 0.12);
+  color: rgba(36, 26, 61, 0.78);
+}
+.pl-ticker .pl-track {
+  display: inline-flex;
+  gap: 40px;
+  padding: 9px 20px;
+  animation: pl-tick 30s linear infinite;
+}
+.pl-ticker b {
+  color: #4f7d10;
+  font-weight: 700;
+}
+@keyframes pl-tick {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .pl-ticker .pl-track {
+    animation: none;
+  }
+}

@@ -1,0 +1,65 @@
+{{ 'purelane-base.css' | asset_url | stylesheet_tag }}
+{{ 'ticker.css' | asset_url | stylesheet_tag }}
+
+{%- liquid
+  assign message_blocks = section.blocks | where: 'type', 'message'
+-%}
+
+{%- if message_blocks.size > 0 -%}
+  <div class="pl-ticker" aria-hidden="true">
+    <div class="pl-track">
+      {%- for block in message_blocks -%}
+        <span {{ block.shopify_attributes }}>
+          {{- block.settings.text -}}
+          {%- if block.settings.highlight != blank %} <b>{{ block.settings.highlight }}</b>{% endif -%}
+        </span>
+      {%- endfor -%}
+      {%- comment -%} Presentational duplicate so the marquee loops seamlessly; not a second editable copy. {%- endcomment -%}
+      {%- for block in message_blocks -%}
+        <span>
+          {{- block.settings.text -}}
+          {%- if block.settings.highlight != blank %} <b>{{ block.settings.highlight }}</b>{% endif -%}
+        </span>
+      {%- endfor -%}
+    </div>
+  </div>
+{%- endif -%}
+
+{% schema %}
+{
+  "name": "Ticker",
+  "settings": [],
+  "blocks": [
+    {
+      "type": "message",
+      "name": "Message",
+      "settings": [
+        {
+          "type": "text",
+          "id": "text",
+          "label": "Text",
+          "default": "Free shipping"
+        },
+        {
+          "type": "text",
+          "id": "highlight",
+          "label": "Highlighted part",
+          "info": "Optional, shown in bold accent color right after the text above.",
+          "default": "on every bundle across India"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Ticker",
+      "blocks": [
+        { "type": "message", "settings": { "text": "Free shipping", "highlight": "on every bundle across India" } },
+        { "type": "message", "settings": { "text": "100% plant-based", "highlight": "and non-toxic" } },
+        { "type": "message", "settings": { "text": "Loved by", "highlight": "30,000+ happy homes" } },
+        { "type": "message", "settings": { "text": "Buy 3", "highlight": "at flat ₹499" } }
+      ]
+    }
+  ]
+}
+{% endschema %}

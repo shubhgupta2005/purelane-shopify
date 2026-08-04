@@ -1,0 +1,169 @@
+/* Reskins Dawn's real header (search, cart, menu, account all still Dawn's own
+   code/markup/JS) into the prototype's floating glass pill nav. No liquid/JS
+   behavior is touched here - CSS only, targeting Dawn's existing classes. */
+
+/* the ticker (assets/ticker.css) sits in normal document flow, flush at the
+   very top of the page - only #MainContent needs to clear the floating pill
+   below it, NOT the whole body (that would push the ticker down too). */
+#MainContent {
+  padding-top: 82px;
+}
+@media (min-width: 750px) {
+  #MainContent {
+    padding-top: 90px;
+  }
+}
+
+.section-header {
+  position: fixed !important;
+  top: 42px;
+  left: 0;
+  right: 0;
+  z-index: 50;
+  transition: top 0.4s cubic-bezier(0.2, 0.7, 0.2, 1);
+  background: none;
+}
+@media (min-width: 750px) {
+  .section-header {
+    top: 48px;
+  }
+}
+.section-header.scrolled-past-header,
+.section-header.shopify-section-header-sticky {
+  top: 10px;
+}
+.section-header.shopify-section-header-hidden {
+  top: -140px;
+}
+
+.header-wrapper {
+  position: static;
+  background: none;
+  padding: 0 14px;
+}
+.header-wrapper--border-bottom {
+  border-bottom: none;
+}
+
+.header {
+  max-width: 1180px;
+  margin: 0 auto;
+  padding: 8px 10px 8px 14px;
+  border-radius: 999px;
+  /* opaque enough to read as a clear floating pill even against the pale
+     scene-1 backdrop, where a subtler glass tint blended in too much */
+  background: linear-gradient(158deg, #fdfcff 0%, #efe9fb 58%, #e6dcf4 100%);
+  backdrop-filter: blur(24px) saturate(150%);
+  -webkit-backdrop-filter: blur(24px) saturate(150%);
+  border: 1px solid rgba(75, 58, 143, 0.24);
+  box-shadow: 0 14px 34px rgba(58, 44, 112, 0.22), 0 2px 8px rgba(58, 44, 112, 0.12), inset 0 1px 0 rgba(255, 255, 255, 0.95);
+}
+/* Dawn lays the header out as a CSS grid (grid-template-areas), which packs
+   the nav links tight against the logo. The prototype's pill is a simple flex
+   row with the nav links truly centered via auto-margins - that's a layout
+   mechanism difference CSS can't paper over without switching display modes. */
+@media screen and (min-width: 990px) {
+  .header {
+    display: flex !important;
+    align-items: center;
+    gap: 18px;
+  }
+  .header__heading {
+    flex: 0 0 auto;
+  }
+  .header__inline-menu {
+    flex: 0 0 auto;
+    margin: 0 auto !important;
+  }
+  .header__icons {
+    flex: 0 0 auto;
+  }
+}
+
+/* brand */
+.header__heading-link {
+  padding: 6px;
+  margin-left: 0 !important;
+}
+.header__heading-link .h2,
+.header__heading-link:hover .h2 {
+  font-family: 'Outfit', sans-serif;
+  font-weight: 800;
+  font-size: 17px;
+  text-transform: uppercase;
+  letter-spacing: 0.02em;
+  color: #17102b;
+}
+
+/* inline nav links */
+.header__inline-menu {
+  margin-left: 0;
+}
+.header__inline-menu .list-menu--inline {
+  gap: 26px;
+}
+.header__menu-item {
+  color: rgba(36, 26, 61, 0.78);
+  font-size: 13.5px;
+  font-weight: 500;
+  padding: 12px 14px;
+}
+.header__menu-item:hover,
+.header__menu-item:hover span {
+  color: #17102b;
+  text-decoration: none;
+}
+.header__menu-item span {
+  position: relative;
+}
+.header__menu-item span::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 100%;
+  bottom: -3px;
+  height: 1.5px;
+  background: #b8701c;
+  transition: right 0.35s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+.header__menu-item:hover span::after {
+  right: 0;
+}
+
+/* icon buttons */
+.header__icons {
+  padding-right: 0;
+  align-items: center;
+  gap: 2px;
+}
+.header__icon,
+.header__icon .svg-wrapper {
+  height: 38px;
+  width: 38px;
+}
+.header__icon {
+  border-radius: 50%;
+  color: rgba(36, 26, 61, 0.78);
+  transition: 0.3s;
+}
+.header__icon:hover {
+  background: rgba(75, 58, 143, 0.09);
+  color: #17102b;
+}
+.header__icon .icon {
+  height: 18px;
+  width: 18px;
+}
+
+.cart-count-bubble {
+  background-color: #4b3a8f;
+  color: #f4fdf6;
+}
+
+/* mobile drawer trigger matches the same circular icon treatment */
+header-drawer {
+  margin-left: 0;
+}
+header-drawer .header__icon {
+  border-radius: 50%;
+}

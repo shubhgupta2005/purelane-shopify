@@ -1,0 +1,131 @@
+{{ 'purelane-base.css' | asset_url | stylesheet_tag }}
+{{ 'ingredients.css' | asset_url | stylesheet_tag }}
+
+{%- style -%}
+  .section-{{ section.id }}-padding {
+    padding-top: {{ section.settings.padding_top | times: 0.75 | round: 0 }}px;
+    padding-bottom: {{ section.settings.padding_bottom | times: 0.75 | round: 0 }}px;
+  }
+  @media screen and (min-width: 750px) {
+    .section-{{ section.id }}-padding {
+      padding-top: {{ section.settings.padding_top }}px;
+      padding-bottom: {{ section.settings.padding_bottom }}px;
+    }
+  }
+  #Ingredients-{{ section.id }} { --pl-ing-cols: {{ section.blocks.size }}; }
+{%- endstyle -%}
+
+{%- liquid
+  assign ingredient_blocks = section.blocks | where: 'type', 'ingredient'
+-%}
+
+<section class="pl-ingredients purelane pl-wrap section-{{ section.id }}-padding" id="Ingredients-{{ section.id }}" data-pl-scene="2">
+  <div class="pl-glass pl-ingredients-panel">
+    <div class="pl-panel-head">
+      <h2 class="pl-d2">{{ section.settings.heading }}</h2>
+      <div class="pl-rule" aria-hidden="true">
+        <i></i>
+        {% render 'icon-badge', icon: 'leaf' %}
+        <i></i>
+      </div>
+    </div>
+
+    {%- if ingredient_blocks.size > 0 -%}
+      <div class="pl-ing">
+        {%- for block in ingredient_blocks -%}
+          <div class="pl-ing-i" {{ block.shopify_attributes }}>
+            <div class="pl-ing-art">{% render 'icon-ingredient', icon: block.settings.icon %}</div>
+            <h4>{{ block.settings.name }}</h4>
+            <p>{{ block.settings.description }}</p>
+          </div>
+        {%- endfor -%}
+      </div>
+    {%- endif -%}
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Ingredients",
+  "tag": "section",
+  "class": "section",
+  "settings": [
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "default": "Sourced from nature"
+    },
+    {
+      "type": "header",
+      "content": "t:sections.all.padding.section_padding_heading"
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "min": 0,
+      "max": 100,
+      "step": 4,
+      "unit": "px",
+      "label": "t:sections.all.padding.padding_top",
+      "default": 36
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "min": 0,
+      "max": 100,
+      "step": 4,
+      "unit": "px",
+      "label": "t:sections.all.padding.padding_bottom",
+      "default": 36
+    }
+  ],
+  "blocks": [
+    {
+      "type": "ingredient",
+      "name": "Ingredient",
+      "limit": 6,
+      "settings": [
+        {
+          "type": "select",
+          "id": "icon",
+          "label": "Illustration",
+          "options": [
+            { "value": "coconut", "label": "Coconut" },
+            { "value": "orange", "label": "Orange peel" },
+            { "value": "soapnut", "label": "Soap nut" },
+            { "value": "neem", "label": "Neem" },
+            { "value": "lemongrass", "label": "Lemongrass" }
+          ],
+          "default": "coconut"
+        },
+        {
+          "type": "text",
+          "id": "name",
+          "label": "Name",
+          "default": "Coconut"
+        },
+        {
+          "type": "text",
+          "id": "description",
+          "label": "Description",
+          "default": "Plant-derived cleansers that lift grease"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Ingredients",
+      "blocks": [
+        { "type": "ingredient", "settings": { "icon": "coconut", "name": "Coconut", "description": "Plant-derived cleansers that lift grease" } },
+        { "type": "ingredient", "settings": { "icon": "orange", "name": "Orange peel", "description": "Natural degreaser and fresh citrus lift" } },
+        { "type": "ingredient", "settings": { "icon": "soapnut", "name": "Soap nut", "description": "A traditional plant foaming agent" } },
+        { "type": "ingredient", "settings": { "icon": "neem", "name": "Neem", "description": "Time-tested antibacterial from the tree" } },
+        { "type": "ingredient", "settings": { "icon": "lemongrass", "name": "Lemongrass", "description": "Clean fragrance with nothing synthetic" } }
+      ]
+    }
+  ]
+}
+{% endschema %}

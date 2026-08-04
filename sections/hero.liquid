@@ -1,0 +1,357 @@
+{{ 'purelane-base.css' | asset_url | stylesheet_tag }}
+{{ 'hero.css' | asset_url | stylesheet_tag }}
+<script src="{{ 'hero.js' | asset_url }}" defer="defer"></script>
+
+{%- style -%}
+  .section-{{ section.id }}-padding {
+    padding-top: {{ section.settings.padding_top | times: 0.75 | round: 0 }}px;
+    padding-bottom: {{ section.settings.padding_bottom | times: 0.75 | round: 0 }}px;
+  }
+  @media screen and (min-width: 750px) {
+    .section-{{ section.id }}-padding {
+      padding-top: {{ section.settings.padding_top }}px;
+      padding-bottom: {{ section.settings.padding_bottom }}px;
+    }
+  }
+{%- endstyle -%}
+
+{%- liquid
+  assign badge_blocks = section.blocks | where: 'type', 'badge'
+  assign slide_blocks = section.blocks | where: 'type', 'carousel_slide'
+-%}
+
+<section class="pl-hero purelane section-{{ section.id }}-padding" id="Hero-{{ section.id }}" data-pl-scene="1">
+  <div class="pl-hero-grid">
+
+    {%- if badge_blocks.size > 0 -%}
+      <div class="pl-badges" aria-label="{{ 'sections.hero.badges_label' | t }}">
+        {%- for block in badge_blocks -%}
+          <div class="pl-badge" {{ block.shopify_attributes }}>
+            <span class="bi">{% render 'icon-badge', icon: block.settings.icon %}</span>
+            <span>{{ block.settings.label }}</span>
+          </div>
+        {%- endfor -%}
+      </div>
+    {%- endif -%}
+
+    <div class="pl-hero-copy">
+      <h1 class="pl-d1">
+        {{- section.settings.heading | newline_to_br -}}
+        {%- if section.settings.heading_highlight != blank -%}
+          <br><span class="pl-lime">{{ section.settings.heading_highlight }}</span>
+        {%- endif -%}
+      </h1>
+
+      {%- if section.settings.subheading != blank -%}
+        <div class="pl-rule" aria-hidden="true">
+          <i></i>
+          {% render 'icon-badge', icon: 'leaf' %}
+          <i></i>
+        </div>
+        <div class="pl-lede">{{ section.settings.subheading }}</div>
+      {%- endif -%}
+
+      {%- if section.settings.button_1_label != blank or section.settings.button_2_label != blank -%}
+        <div class="pl-hero-cta">
+          {%- if section.settings.button_1_label != blank -%}
+            <a
+              class="pl-btn pl-btn-primary"
+              {% if section.settings.button_1_link != blank %}
+                href="{{ section.settings.button_1_link }}"
+              {% else %}
+                role="link" aria-disabled="true"
+              {% endif %}
+            >
+              {{- section.settings.button_1_label -}}
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h13m-5-6 6 6-6 6"/></svg>
+            </a>
+          {%- endif -%}
+          {%- if section.settings.button_2_label != blank -%}
+            <a
+              class="pl-btn pl-btn-ghost"
+              {% if section.settings.button_2_link != blank %}
+                href="{{ section.settings.button_2_link }}"
+              {% else %}
+                role="link" aria-disabled="true"
+              {% endif %}
+            >
+              {{- section.settings.button_2_label -}}
+            </a>
+          {%- endif -%}
+        </div>
+      {%- endif -%}
+    </div>
+
+    {%- if slide_blocks.size > 0 -%}
+      <hero-carousel
+        class="pl-hero-prod"
+        role="region"
+        aria-roledescription="carousel"
+        aria-label="{{ 'sections.hero.carousel_label' | t }}"
+      >
+        <div class="pl-hstage">
+          {%- assign slide_seq = 0 -%}
+          {%- for block in slide_blocks -%}
+            {%- liquid
+              assign slot_count = 0
+              assign total_price = 0
+              assign total_compare = 0
+              assign slot_markup = ''
+            -%}
+            {%- for i in (1..3) -%}
+              {%- assign product_key = 'product_' | append: i -%}
+              {%- assign slide_product = block.settings[product_key] -%}
+              {%- if slide_product != blank -%}
+                {%- liquid
+                  assign slot_count = slot_count | plus: 1
+                  assign variant = slide_product.selected_or_first_available_variant
+                  assign total_price = total_price | plus: variant.price
+                  if variant.compare_at_price > variant.price
+                    assign total_compare = total_compare | plus: variant.compare_at_price
+                  else
+                    assign total_compare = total_compare | plus: variant.price
+                  endif
+
+                  case slot_count
+                    when 1
+                      assign slot_class = 'pl-slot-a'
+                    when 2
+                      assign slot_class = 'pl-slot-b'
+                    else
+                      assign slot_class = 'pl-slot-c'
+                  endcase
+                -%}
+                {%- capture slot_markup -%}
+                  {{ slot_markup }}
+                  <div class="pl-hp pl-pos{{ slot_count }} {{ slot_class }}">
+                    {%- if slide_seq == 0 and slot_count == 1 -%}
+                      {{ slide_product.featured_image | image_url: width: 700 | image_tag: widths: '175,263,350,525,700', alt: slide_product.featured_image.alt | default: slide_product.title, fetchpriority: 'high' }}
+                    {%- else -%}
+                      {{ slide_product.featured_image | image_url: width: 700 | image_tag: widths: '175,263,350,525,700', alt: slide_product.featured_image.alt | default: slide_product.title, loading: 'lazy' }}
+                    {%- endif -%}
+                  </div>
+                {%- endcapture -%}
+              {%- endif -%}
+            {%- endfor -%}
+
+            {%- if slot_count > 0 -%}
+              {%- liquid
+                assign savings = total_compare | minus: total_price
+                if total_compare > 0
+                  assign pct_off = savings | times: 100 | divided_by: total_compare
+                endif
+              -%}
+              <div
+                class="pl-hslide pl-hs{{ slot_count }}{% if slide_seq == 0 %} is-active{% endif %}"
+                {{ block.shopify_attributes }}
+              >
+                {{ slot_markup }}
+                <div class="pl-ptag">
+                  <span class="lbl">{{ block.settings.tier_label }}</span>
+                  <span class="val">
+                    <strong>{{ total_price | money }}</strong>
+                    {%- if savings > 0 -%}<s>{{ total_compare | money }}</s>{%- endif -%}
+                  </span>
+                  {%- if savings > 0 -%}
+                    <span class="cut">
+                      {%- if slot_count == 1 -%}
+                        {{ pct_off }}% off
+                      {%- else -%}
+                        Save {{ savings | money }}
+                      {%- endif -%}
+                    </span>
+                  {%- endif -%}
+                </div>
+              </div>
+              {%- assign slide_seq = slide_seq | plus: 1 -%}
+            {%- endif -%}
+          {%- endfor -%}
+        </div>
+
+        {%- if slide_seq > 1 -%}
+          <div class="pl-hcontrols">
+            <div class="pl-hdots">
+              {%- for i in (1..slide_seq) -%}
+                <button
+                  type="button"
+                  class="{% if forloop.first %}is-active{% endif %}"
+                  aria-label="{{ 'sections.hero.show_slide' | t: index: i }}"
+                ></button>
+              {%- endfor -%}
+            </div>
+            <button
+              type="button"
+              class="pl-hplay"
+              aria-label="{{ 'sections.hero.pause_carousel' | t }}"
+              data-pause-label="{{ 'sections.hero.pause_carousel' | t }}"
+              data-play-label="{{ 'sections.hero.play_carousel' | t }}"
+            >
+              <span class="pl-hplay-pause">{{ 'icon-pause.svg' | inline_asset_content }}</span>
+              <span class="pl-hplay-play">{{ 'icon-play.svg' | inline_asset_content }}</span>
+            </button>
+          </div>
+        {%- endif -%}
+      </hero-carousel>
+    {%- elsif request.design_mode -%}
+      <div class="pl-hero-prod">
+        <div class="pl-hero-prod-empty">Add a "Product slide" block and pick up to 3 products to show the price carousel.</div>
+      </div>
+    {%- endif -%}
+
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Hero",
+  "tag": "section",
+  "class": "section",
+  "disabled_on": {
+    "groups": ["header", "footer"]
+  },
+  "settings": [
+    {
+      "type": "header",
+      "content": "Heading"
+    },
+    {
+      "type": "textarea",
+      "id": "heading",
+      "label": "Heading",
+      "info": "Each line breaks separately, matching the design's stacked headline.",
+      "default": "Clean\nThat"
+    },
+    {
+      "type": "text",
+      "id": "heading_highlight",
+      "label": "Heading, highlighted line",
+      "default": "Lasts"
+    },
+    {
+      "type": "richtext",
+      "id": "subheading",
+      "label": "Subheading",
+      "default": "<p>Homecare that works on the toughest grime, made from plants. Kind to your home, your family and the world outside it.</p>"
+    },
+    {
+      "type": "header",
+      "content": "Buttons"
+    },
+    {
+      "type": "text",
+      "id": "button_1_label",
+      "label": "First button label",
+      "default": "Shop now"
+    },
+    {
+      "type": "url",
+      "id": "button_1_link",
+      "label": "First button link"
+    },
+    {
+      "type": "text",
+      "id": "button_2_label",
+      "label": "Second button label",
+      "default": "How it works"
+    },
+    {
+      "type": "url",
+      "id": "button_2_link",
+      "label": "Second button link"
+    },
+    {
+      "type": "header",
+      "content": "Section padding"
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "min": 0,
+      "max": 100,
+      "step": 4,
+      "unit": "px",
+      "label": "t:sections.all.padding.padding_top",
+      "info": "The floating nav's clearance is handled globally (see header.css) - this is just extra breathing room.",
+      "default": 8
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "min": 0,
+      "max": 100,
+      "step": 4,
+      "unit": "px",
+      "label": "t:sections.all.padding.padding_bottom",
+      "default": 48
+    }
+  ],
+  "blocks": [
+    {
+      "type": "badge",
+      "name": "Badge",
+      "limit": 4,
+      "settings": [
+        {
+          "type": "select",
+          "id": "icon",
+          "label": "Icon",
+          "options": [
+            { "value": "leaf", "label": "Leaf" },
+            { "value": "shield", "label": "Shield" },
+            { "value": "drop", "label": "Drop" },
+            { "value": "spray", "label": "Spray" }
+          ],
+          "default": "leaf"
+        },
+        {
+          "type": "text",
+          "id": "label",
+          "label": "Label",
+          "default": "Plant powered"
+        }
+      ]
+    },
+    {
+      "type": "carousel_slide",
+      "name": "Product slide",
+      "settings": [
+        {
+          "type": "text",
+          "id": "tier_label",
+          "label": "Slide label",
+          "default": "Single bottle"
+        },
+        {
+          "type": "product",
+          "id": "product_1",
+          "label": "Product 1"
+        },
+        {
+          "type": "product",
+          "id": "product_2",
+          "label": "Product 2",
+          "info": "Optional. Adding a 2nd or 3rd product bundles their prices into one tag on this slide."
+        },
+        {
+          "type": "product",
+          "id": "product_3",
+          "label": "Product 3"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Hero",
+      "blocks": [
+        { "type": "badge", "settings": { "icon": "leaf", "label": "Plant powered" } },
+        { "type": "badge", "settings": { "icon": "shield", "label": "Safe for kids & pets" } },
+        { "type": "badge", "settings": { "icon": "drop", "label": "Zero harsh chemicals" } },
+        { "type": "carousel_slide", "settings": { "tier_label": "Single bottle" } },
+        { "type": "carousel_slide", "settings": { "tier_label": "Any 2 products" } },
+        { "type": "carousel_slide", "settings": { "tier_label": "Any 3 products" } }
+      ]
+    }
+  ]
+}
+{% endschema %}

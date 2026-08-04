@@ -8,6 +8,33 @@
   onload="this.media='all'"
 >
 
+{%- comment -%}
+  Purelane brand fonts, self-hosted as theme assets rather than linked from
+  fonts.googleapis.com - an external <link rel="stylesheet"> here was being
+  silently dropped somewhere in the rendering pipeline (confirmed via curl:
+  it never appeared in the served HTML, with or without the onload deferred-
+  load trick), so Outfit/Inter never actually loaded across any section.
+  Both are variable fonts, so one file each covers every weight used.
+{%- endcomment -%}
+{%- style -%}
+  @font-face {
+    font-family: 'Inter';
+    src: url('{{ 'purelane-inter.woff2' | asset_url }}') format('woff2');
+    font-weight: 400 700;
+    font-style: normal;
+    font-display: swap;
+  }
+  @font-face {
+    font-family: 'Outfit';
+    src: url('{{ 'purelane-outfit.woff2' | asset_url }}') format('woff2');
+    font-weight: 500 800;
+    font-style: normal;
+    font-display: swap;
+  }
+{%- endstyle -%}
+{{ 'purelane-base.css' | asset_url | stylesheet_tag }}
+{{ 'header.css' | asset_url | stylesheet_tag }}
+
 {%- if settings.predictive_search_enabled -%}
   <link rel="stylesheet" href="{{ 'component-price.css' | asset_url }}" media="print" onload="this.media='all'">
 {%- endif -%}

@@ -358,6 +358,31 @@
       "carousel": "Carousel",
       "slide": "Slide"
     },
+    "hero": {
+      "badges_label": "Product promises",
+      "carousel_label": "Product pricing carousel",
+      "show_slide": "Show slide {{ index }}",
+      "pause_carousel": "Pause carousel",
+      "play_carousel": "Play carousel"
+    },
+    "reviews": {
+      "carousel_label": "Customer reviews",
+      "pause_marquee": "Pause reviews",
+      "play_marquee": "Play reviews"
+    },
+    "proof": {
+      "rotator_label": "Product showcase",
+      "show_slide": "Show slide {{ index }}",
+      "pause": "Pause showcase"
+    },
+    "range": {
+      "swipe_hint": "Swipe to see the full shelf",
+      "empty": "Select a collection to show its products here."
+    },
+    "signup": {
+      "email_placeholder": "your@email.com",
+      "success": "Thanks for subscribing"
+    },
     "page": {
       "title": "Page title"
     },

@@ -1,0 +1,17 @@
+/* Categories section: grid of linked category cards, each with a product image. */
+.pl-cats{display:grid;gap:14px;grid-template-columns:repeat(2,1fr)}
+@media(min-width:900px){.pl-cats{grid-template-columns:repeat(4,1fr)}}
+.pl-cat{padding:0;display:flex;flex-direction:column;transition:.4s var(--pl-ease)}
+.pl-cat:hover{transform:translateY(-5px)}
+.pl-cat .pl-ph{height:194px;display:flex;align-items:flex-end;justify-content:center;padding:14px 12px 0;position:relative}
+.pl-cat .pl-ph::before{content:"";position:absolute;inset:0;
+  background:radial-gradient(110% 80% at 50% 6%,rgba(255,255,255,.66),rgba(236,230,247,.30) 58%,transparent 80%)}
+.pl-cat .pl-ph img{position:relative;height:176px;width:auto;filter:drop-shadow(0 10px 15px rgba(0,74,66,.14))}
+.pl-cat .pl-txt{padding:14px 16px 18px;border-top:1px solid rgba(75,58,143,.11)}
+.pl-cat .pl-txt h4{font-family:'Outfit',sans-serif;font-size:14px;font-weight:700;text-transform:uppercase;letter-spacing:.03em;color:var(--pl-surface);margin-bottom:5px}
+.pl-cat .pl-txt p{font-size:11.8px;color:var(--pl-paper-3)}
+
+@media(max-width:760px){
+  .pl-cat .pl-ph{height:158px}
+  .pl-cat .pl-ph img{height:142px}
+}
