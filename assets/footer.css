@@ -1,0 +1,67 @@
+/* Reskins Dawn's real footer (menus, newsletter form, payment icons all
+   Dawn's own markup/logic) to match the prototype - CSS only, same approach
+   as header.css. */
+.footer {
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.62), rgba(214, 241, 221, 0.9));
+  border-top: 1px solid rgba(75, 58, 143, 0.13);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+}
+.footer:not(.color-scheme-1) {
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.62), rgba(214, 241, 221, 0.9));
+}
+
+.footer-block__heading {
+  font-family: 'Outfit', sans-serif;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: #4f7d10;
+  margin-bottom: 14px;
+}
+
+.footer-block__details-content .list-menu__item--link,
+.footer-block__details-content a {
+  font-size: 13.5px;
+  color: rgba(36, 26, 61, 0.78);
+  transition: 0.25s;
+}
+.footer-block__details-content .list-menu__item--link:hover,
+.footer-block__details-content a:hover {
+  color: #17102b;
+  transform: translateX(3px);
+}
+.footer-block__details-content .rte p {
+  font-size: 13.5px;
+  color: rgba(36, 26, 61, 0.78);
+  margin-bottom: 9px;
+}
+.footer-block__details-content .rte a {
+  color: rgba(36, 26, 61, 0.78);
+}
+.footer-block__details-content .rte a:hover {
+  color: #17102b;
+}
+
+.footer__content-bottom {
+  border-top: 1px solid rgba(75, 58, 143, 0.11);
+}
+.footer__copyright,
+.copyright__content {
+  font-size: 11.5px;
+  color: rgba(36, 26, 61, 0.56);
+}
+.footer .policies a {
+  color: rgba(36, 26, 61, 0.56);
+}
+.footer .policies a:hover {
+  color: #17102b;
+}
+
+/* brand mark reuses the same header treatment for visual consistency */
+.footer-block__brand-info .footer-block__heading {
+  font-size: 17px;
+  letter-spacing: 0.02em;
+  color: #17102b;
+}

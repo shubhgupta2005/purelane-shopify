@@ -13,19 +13,40 @@
   "sections": {
     "footer": {
       "type": "footer",
+      "blocks": {
+        "brand": {
+          "type": "brand_information",
+          "settings": { "show_social": false }
+        },
+        "shop-links": {
+          "type": "link_list",
+          "settings": { "heading": "Shop", "menu": "footer" }
+        },
+        "about-links": {
+          "type": "link_list",
+          "settings": { "heading": "About", "menu": "footer" }
+        },
+        "contact": {
+          "type": "text",
+          "settings": {
+            "heading": "Get in touch",
+            "subtext": "<p><a href=\"mailto:hello@purelane.com\">hello@purelane.com</a><br>Purelane Eco Products Pvt Ltd</p>"
+          }
+        }
+      },
+      "block_order": ["brand", "shop-links", "about-links", "contact"],
       "settings": {
         "color_scheme": "scheme-1",
-        "newsletter_enable": true,
-        "newsletter_heading": "Subscribe to our emails",
-        "enable_follow_on_shop": true,
-        "show_social": true,
+        "newsletter_enable": false,
+        "enable_follow_on_shop": false,
+        "show_social": false,
         "enable_country_selector": true,
         "enable_language_selector": true,
         "payment_enable": true,
         "show_policy": true,
         "margin_top": 0,
-        "padding_top": 36,
-        "padding_bottom": 36
+        "padding_top": 44,
+        "padding_bottom": 32
       }
     }
   },
