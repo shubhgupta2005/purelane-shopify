@@ -1,5 +1,4 @@
-{{ 'purelane-base.css' | asset_url | stylesheet_tag }}
-{{ 'range.css' | asset_url | stylesheet_tag }}
+<link rel="stylesheet" href="{{ 'range.css' | asset_url }}" media="print" onload="this.media='all'">
 
 {%- style -%}
   .section-{{ section.id }}-padding {

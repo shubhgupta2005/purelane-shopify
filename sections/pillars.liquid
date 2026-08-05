@@ -1,5 +1,4 @@
-{{ 'purelane-base.css' | asset_url | stylesheet_tag }}
-{{ 'pillars.css' | asset_url | stylesheet_tag }}
+<link rel="stylesheet" href="{{ 'pillars.css' | asset_url }}" media="print" onload="this.media='all'">
 
 {%- style -%}
   .section-{{ section.id }}-padding {

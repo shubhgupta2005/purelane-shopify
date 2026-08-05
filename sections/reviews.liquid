@@ -1,5 +1,4 @@
-{{ 'purelane-base.css' | asset_url | stylesheet_tag }}
-{{ 'reviews.css' | asset_url | stylesheet_tag }}
+<link rel="stylesheet" href="{{ 'reviews.css' | asset_url }}" media="print" onload="this.media='all'">
 <script src="{{ 'reviews.js' | asset_url }}" defer="defer"></script>
 
 {%- style -%}
